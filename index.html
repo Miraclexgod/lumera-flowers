@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumera Flowers</title>
+<meta name="description" content="Lumera Flowers — цветочная мастерская в Алматы: букеты с доставкой за 90 минут, конструктор букета, корзина.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%231f3d33%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2226%22 fill=%22%23f2b4ac%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2210%22 fill=%22%23e0573f%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#home">Lumera<span>flowers · Алматы</span></a>
+  <nav class="menu" id="menu">
+    <a href="#catalog">Каталог</a>
+    <a href="#builder">Собрать букет</a>
+    <a href="#delivery">Доставка</a>
+    <a href="#about">О нас</a>
+    <a href="#faq">Вопросы</a>
+  </nav>
+  <button class="cart-btn" id="cartOpen" aria-label="Открыть корзину">
+    Корзина <b id="cartCount">0</b>
+  </button>
+</header>
+
+<main>
+<section class="hero band" id="home">
+  <div class="hero-text">
+    <p class="kicker">Цветочная мастерская в Алматы</p>
+    <h1>Свежие букеты с доставкой за 90 минут</h1>
+    <p class="lead">Собираем букеты из сезонных цветов каждое утро. Каждый букет фотографируем перед отправкой и присылаем вам в WhatsApp.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#catalog">Выбрать букет</a>
+      <a class="btn ghost" href="#builder">Собрать свой</a>
+    </div>
+    <ul class="facts">
+      <li><b>90 мин</b>доставка по городу</li>
+      <li><b>с 8:00 до 22:00</b>каждый день</li>
+      <li><b>от 25 000 ₸</b>доставка бесплатно</li>
+    </ul>
+  </div>
+  <div class="hero-pic" id="heroPic" aria-hidden="true"></div>
+</section>
+
+<section class="band" id="catalog">
+  <div class="head">
+    <h2>Каталог</h2>
+    <p>Все букеты собираются в день заказа. Фото — иллюстрации, состав может немного меняться по сезону.</p>
+  </div>
+  <div class="tools">
+    <div class="chips" id="chips" role="tablist"></div>
+    <input type="search" id="search" placeholder="Поиск: розы, пионы, белый…" aria-label="Поиск по каталогу">
+    <select id="sort" aria-label="Сортировка">
+      <option value="pop">Сначала популярные</option>
+      <option value="cheap">Сначала дешевле</option>
+      <option value="exp">Сначала дороже</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Ничего не нашли. Попробуйте другой запрос или <a href="#builder">соберите букет сами</a>.</p>
+</section>
+
+<section class="band builder" id="builder">
+  <div class="head">
+    <h2>Соберите свой букет</h2>
+    <p>Выберите цветы, количество и упаковку — цена считается сразу.</p>
+  </div>
+  <div class="b-wrap">
+    <div class="b-pic" id="bPic" aria-hidden="true"></div>
+    <form class="b-form" id="bForm">
+      <fieldset>
+        <legend>Цветы</legend>
+        <div class="opts" id="bFlowers"></div>
+      </fieldset>
+      <label class="range">Количество: <b id="bCountOut">15</b> шт.
+        <input type="range" id="bCount" min="5" max="51" step="2" value="15">
+      </label>
+      <fieldset>
+        <legend>Упаковка</legend>
+        <div class="opts" id="bWraps"></div>
+      </fieldset>
+      <label>Открытка (необязательно)
+        <input type="text" id="bNote" maxlength="80" placeholder="Например: С днём рождения, мама!">
+      </label>
+      <div class="b-total">
+        <span>Итого</span><b id="bPrice">0 ₸</b>
+      </div>
+      <button class="btn" type="submit">Добавить в корзину</button>
+    </form>
+  </div>
+</section>
+
+<section class="band delivery" id="delivery">
+  <div class="head">
+    <h2>Доставка и оплата</h2>
+    <p>Работаем каждый день с 8:00 до 22:00. Заказ на ночь или раннее утро — по договорённости.</p>
+  </div>
+  <div class="cols">
+    <table class="stack">
+      <thead><tr><th>Зона</th><th>Время</th><th>Стоимость</th></tr></thead>
+      <tbody id="zones"></tbody>
+    </table>
+    <ul class="pay">
+      <li><b>Kaspi QR или перевод</b>после подтверждения заказа менеджером</li>
+      <li><b>Карта при получении</b>курьер привезёт терминал</li>
+      <li><b>Фото перед отправкой</b>если букет не нравится — пересоберём</li>
+      <li><b>Анонимно</b>можем не называть отправителя</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="about-text">
+    <h2>О Lumera</h2>
+    <p>Lumera — небольшая цветочная мастерская в Алматы. Мы работаем с местными теплицами и привозим сезонные цветы из Голландии и Эквадора. Букеты собирают три флориста, поэтому каждый заказ получается немного особенным.</p>
+    <p>Мы за честную цену: в карточке видно, из чего состоит букет, а цена не меняется после заказа.</p>
+  </div>
+  <ul class="nums">
+    <li><b>3</b>флориста в команде</li>
+    <li><b>40+</b>сортов цветов в наличии</li>
+    <li><b>7 дней</b>гарантия свежести</li>
+  </ul>
+</section>
+
+<section class="band" id="faq">
+  <div class="head"><h2>Частые вопросы</h2></div>
+  <div class="faq">
+    <details><summary>Сколько простоит букет?</summary><p>Обычно 5–10 дней. Меняйте воду каждый день и подрезайте стебли под углом — в каждый заказ кладём подкормку и инструкцию.</p></details>
+    <details><summary>Можно заказать на конкретное время?</summary><p>Да. Выберите дату и интервал в корзине. Точное время (например, ровно в 19:00) — плюс 1 000 ₸.</p></details>
+    <details><summary>Что если нужного цветка нет?</summary><p>Флорист позвонит и предложит замену такого же цвета и стоимости. Без вашего согласия ничего не меняем.</p></details>
+    <details><summary>Есть ли самовывоз?</summary><p>Да, из мастерской на Абая — бесплатно, букет будет готов через 40 минут после заказа.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot band">
+  <div>
+    <a class="logo" href="#home">Lumera<span>flowers · Алматы</span></a>
+    <p>Алматы, пр. Абая (адрес условный)<br>Каждый день 8:00–22:00</p>
+  </div>
+  <div>
+    <p><b>Телефон:</b> +7 700 000 00 00</p>
+    <p><b>Instagram:</b> @lumera.flowers</p>
+  </div>
+  <p class="note">Учебный проект: Lumera — вымышленная компания, заказы никуда не отправляются.</p>
+</footer>
+
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Корзина" aria-hidden="true">
+  <div class="d-head">
+    <h2>Корзина</h2>
+    <button class="x" id="cartClose" aria-label="Закрыть">×</button>
+  </div>
+  <div id="cartBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
